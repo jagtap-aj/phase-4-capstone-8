@@ -1,0 +1,56 @@
+{% extends "devices/base.html" %}
+
+{% block title %}Overview | NetPulse{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">NETWORK OPERATIONS</p>
+        <h1>Overview</h1>
+        <p class="page-description">A clear view of your network device inventory and current status.</p>
+    </div>
+    <a class="button button-primary" href="{{ add_device_url }}">＋ <span>Add device</span></a>
+</section>
+
+<section class="metrics-grid" aria-label="Device summary">
+    <article class="metric-card">
+        <div class="metric-top"><span class="metric-label">Total devices</span><span class="metric-symbol blue">▦</span></div>
+        <p class="metric-value">{{ counts.total }}</p>
+        <p class="metric-note">Registered in inventory</p>
+    </article>
+    <article class="metric-card">
+        <div class="metric-top"><span class="metric-label">Online</span><span class="metric-symbol green">●</span></div>
+        <p class="metric-value">{{ counts.online }}</p>
+        <p class="metric-note">Currently operational</p>
+    </article>
+    <article class="metric-card">
+        <div class="metric-top"><span class="metric-label">Offline</span><span class="metric-symbol red">●</span></div>
+        <p class="metric-value">{{ counts.offline }}</p>
+        <p class="metric-note">Need attention</p>
+    </article>
+    <article class="metric-card">
+        <div class="metric-top"><span class="metric-label">Locations</span><span class="metric-symbol violet">⌖</span></div>
+        <p class="metric-value">{{ counts.locations }}</p>
+        <p class="metric-note">Unique sites monitored</p>
+    </article>
+</section>
+
+<section class="panel dashboard-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Device inventory</h2>
+            <p>Browse, search, and filter network devices.</p>
+        </div>
+        <a class="text-link" href="{% url 'devices:device-list' %}">View inventory <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="dashboard-callout">
+        <div class="callout-icon" aria-hidden="true">⌕</div>
+        <div>
+            <strong>Everything in one place</strong>
+            <p>Review device details and narrow the inventory by name, location, type, or status.</p>
+        </div>
+        <a class="button button-secondary" href="{% url 'devices:device-list' %}">Open inventory</a>
+    </div>
+</section>
+{% endblock %}

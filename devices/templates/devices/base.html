@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}NetPulse{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'devices/styles.css' %}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="{% url 'devices:dashboard' %}" aria-label="NetPulse home">
+                <span class="brand-mark">N</span>
+                <span>NetPulse</span>
+            </a>
+            <p class="nav-label">WORKSPACE</p>
+            <nav class="primary-nav" aria-label="Main navigation">
+                <a class="nav-link{% if request.resolver_match.url_name == 'dashboard' %} active{% endif %}"
+                   href="{% url 'devices:dashboard' %}">
+                    <span class="nav-icon" aria-hidden="true">⌂</span> Overview
+                </a>
+                <a class="nav-link{% if request.resolver_match.url_name == 'device-list' %} active{% endif %}"
+                   href="{% url 'devices:device-list' %}">
+                    <span class="nav-icon" aria-hidden="true">▦</span> Device inventory
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <span class="status-dot" aria-hidden="true"></span>
+                Monitoring workspace
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="breadcrumb">NetPulse <span>/</span> {% block breadcrumb %}Overview{% endblock %}</div>
+                <a class="admin-link" href="{% url 'admin:index' %}">Django Admin <span aria-hidden="true">↗</span></a>
+            </header>
+            <div class="page-content">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>
